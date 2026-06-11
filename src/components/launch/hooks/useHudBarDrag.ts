@@ -155,7 +155,6 @@ export function useHudBarDrag({
 		}
 		const hudBounds = mergeHudInteractiveBounds(
 			[
-				hudContentRef.current?.getBoundingClientRect(),
 				hudBarRef.current?.getBoundingClientRect(),
 				recordingWebcamPreviewContainerRef.current?.getBoundingClientRect(),
 			].map((bounds) =>
@@ -185,6 +184,10 @@ export function useHudBarDrag({
 		};
 	}, []);
 
+	const resetDragOffset = useCallback(() => {
+		setRecordingHudOffset(DEFAULT_RECORDING_HUD_OFFSET);
+	}, []);
+
 	return {
 		recordingHudOffset,
 		isHudDragging,
@@ -193,5 +196,6 @@ export function useHudBarDrag({
 		handleHudBarPointerDown,
 		handleHudBarPointerMove,
 		handleHudBarPointerUp,
+		resetDragOffset,
 	};
 }

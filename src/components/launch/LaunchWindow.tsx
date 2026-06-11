@@ -160,6 +160,7 @@ function LaunchWindowContent() {
 		handleHudBarPointerDown,
 		handleHudBarPointerMove,
 		handleHudBarPointerUp,
+		resetDragOffset,
 	} = useHudBarDrag({
 		hudContentRef,
 		hudBarRef,
@@ -465,10 +466,10 @@ function LaunchWindowContent() {
 									className={`flex items-center px-0.5 cursor-grab active:cursor-grabbing ${
 										useNativeHudBarDrag ? styles.electronDrag : ""
 									}`}
-									onPointerDown={handleHudBarPointerDown}
-									onPointerMove={handleHudBarPointerMove}
-									onPointerUp={handleHudBarPointerUp}
-									onPointerCancel={handleHudBarPointerUp}
+									onPointerDown={useNativeHudBarDrag ? undefined : handleHudBarPointerDown}
+									onPointerMove={useNativeHudBarDrag ? undefined : handleHudBarPointerMove}
+									onPointerUp={useNativeHudBarDrag ? undefined : handleHudBarPointerUp}
+									onPointerCancel={useNativeHudBarDrag ? undefined : handleHudBarPointerUp}
 								>
 									<RxDragHandleDots2 size={14} className="text-[#6b6b78]" />
 								</div>
